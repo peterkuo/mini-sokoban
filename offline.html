@@ -5,102 +5,384 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="mini-sokoban — a simple offline counter for phones, tablets and desktops.">
+  <meta name="description" content="Mini Sokoban — 20 handcrafted compact box-pushing puzzles with optimal par moves, unlimited undo, and deadlock alerts.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="mini-sokoban">
-  <meta property="og:description" content="mini-sokoban — a simple offline counter for phones, tablets and desktops.">
-  <title>mini-sokoban</title>
+  <meta property="og:title" content="Mini Sokoban">
+  <meta property="og:description" content="Minimalist geometric & retro LCD box-pushing puzzles with unlimited undo, corner deadlock indicator, and optimal par tracking.">
+  <title>Mini Sokoban</title>
   <meta name="robots" content="noindex">
   <style>
-:root { --bg:#f5f3ec; --surface:#fffef9; --ink:#2c382f; --accent:#345747; --line:#e5e5dc; --radius:12px; --tap-min:44px; font: 100%/1.5 system-ui,sans-serif; background:var(--bg); color:var(--ink) }
-* { box-sizing:border-box }
+:root {
+  --bg: #f5f3ec;
+  --surface: #fffef9;
+  --ink: #232a25;
+  --soft: #5c665f;
+  --accent: #2f5a47;
+  --accent-ink: #f8f7f2;
+  --line: #dfddd3;
+  --btn: #e8e6dc;
+  --danger: #c44536;
+  --board-frame: #1c2023;
+  --radius: 12px;
+  --top-gap: 40px;
+  font: 100%/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body[data-theme="lcd"] {
+  --bg: #d9dfc9;
+  --surface: #e6ebd7;
+  --ink: #1e271b;
+  --soft: #43503d;
+  --accent: #222e1f;
+  --accent-ink: #d9dfc9;
+  --line: #b4bfa0;
+  --btn: #c8d1b5;
+  --board-frame: #9aa880;
+}
+
+* { box-sizing: border-box; }
 [hidden] { display: none !important; }
-/* Keep the backdrop full-bleed and the header below the upper blur. */
-:root { --top-gap: 40px }
-@supports (height: 1svh) {
-  :root { --top-gap: clamp(40px,6svh,72px) }
-}
-@media (max-width: 600px) {
-  :root { --top-gap: 12px }
-}
-@media (max-height: 500px) {
-  :root { --top-gap: 28px }
-}
-body { margin:0; padding:calc(env(safe-area-inset-top,0px) + var(--top-gap)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left)); min-height:100vh; min-height:100dvh; display:grid; justify-items:center }
-main { width:min(100%,44rem); min-width:0; display:grid; grid-template-rows:auto 1fr auto auto; gap:clamp(10px,2vh,24px) }
-header,form,section { display:flex; gap:10px; align-items:center; justify-content:space-between }
-strong { overflow-wrap:anywhere }
-header small { margin-inline-end:auto; user-select:text; -webkit-user-select:text; pointer-events:auto; white-space:nowrap }
-button,select,#offline { min-width:44px; min-height:46px; font:inherit; border:0; border-radius:12px; background:#e5e5dc; color:inherit; padding:8px; cursor:pointer; touch-action:manipulation }
-select { max-width:35%; font-size:1rem }
-#language { min-width:min(7.4rem,100%); max-width:100%; white-space:nowrap }
-.lang-row { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:.75rem }
-.lang-row label { font-weight:600; flex:0 0 auto }
-.lang-row #language { flex:1 1 auto; min-width:min(7.4rem,100%); max-width:100% }
-button:active { filter:brightness(.88) }
-:focus-visible { outline:3px solid #246454; outline-offset:2px }
-output { place-self:center; font:500 clamp(2rem,14vmin,7rem)/1.2 system-ui; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; max-width:100% }
-section button { flex:1; font-size:2.5rem; min-height:clamp(64px,17vh,160px) }
-#add { background:#345747; color:white }
-dialog { color:inherit; width:min(92vw,28rem); max-height:86dvh; overflow:auto; border:0; border-radius:18px; background:#fffef9; padding:20px }
-dialog::backdrop { background:#262d294d }
-h2 { margin:0 }
-h3 { margin-bottom:.25rem }
-p { margin-top:.25rem }
-#share { display:block; width:100%; margin-top:.75rem; background:var(--line,#e5e5dc); overflow-wrap:anywhere }
-#offline { display:block; margin-top:1rem; text-align:center }
-footer { border-top:1px solid #d3d3c9; margin-top:1.5rem; padding-top:1rem; font-size:.92rem }
-.footer-links { display:flex; flex-direction:column; align-items:flex-start; gap:.25rem }
-.footer-links a { min-height:44px; display:inline-flex; align-items:center }
-footer a,summary { color:#345747; cursor:pointer }
-pre { white-space:pre-wrap; overflow-wrap:anywhere }
+@supports (height: 1svh) { :root { --top-gap: clamp(20px, 3svh, 40px); } }
+@media (max-width: 600px) { :root { --top-gap: 8px; } }
+@media (max-height: 500px) { :root { --top-gap: 6px; } }
 
-#update[hidden] { display: none }
-#update { max-width:100%; padding:8px 12px; border-radius:10px; background:#e5e5dc; overflow-wrap:anywhere }
-#update:disabled { opacity:.6 }
-#updateStatus:not(:empty) { display:block; margin-block:6px; font-size:.94rem }
-#offline { overflow-wrap:anywhere }
+html, body { margin: 0; padding: 0; min-height: 100vh; min-height: 100dvh; background: var(--bg); color: var(--ink); }
+body {
+  padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap))
+           max(14px, env(safe-area-inset-right, 0px))
+           max(12px, env(safe-area-inset-bottom, 0px))
+           max(14px, env(safe-area-inset-left, 0px));
+  display: flex;
+  justify-content: center;
+}
 
-/* Keep the release chooser inside Help. Allow long labels and large text. */
-#versions { margin-block:1rem; border-block:1px solid var(--line,#d3d3c9); overflow-wrap:anywhere }
-#versions summary { display:list-item; margin:0; padding-block:12px; min-height:46px; font-weight:600; cursor:pointer }
-#versions[open] { padding-bottom:10px }
-#versions p { margin:6px 0 12px; font-size:.94rem; line-height:1.5 }
-.current-version { font-weight:600 }
-#pastVersions { list-style:none; padding:0; margin:0 }
-#pastVersions li { display:flex; align-items:center; gap:6px; padding:8px 0; border-top:1px solid var(--line,#d3d3c9); flex-wrap:wrap }
-#pastVersions div { flex:1 0 6rem; font-weight:600; font-variant-numeric:tabular-nums }
-#pastVersions time { display:block; font-weight:400; font-size:.85rem; color:var(--soft,inherit) }
-#pastVersions a,#allVersions { display:flex; align-items:center; justify-content:center; font:inherit; color:inherit; background:var(--line,#e5e5dc); text-decoration:none; padding:8px 12px; border-radius:12px; min-width:48px; min-height:44px; text-align:center; touch-action:manipulation }
-#pastVersions span { display:flex; flex-wrap:wrap; gap:6px; flex:2 0 max-content; max-width:100% }
-#pastVersions a { flex:1 0 auto; min-width:4rem; max-width:100%; overflow-wrap:break-word }
-#allVersions { width:100%; margin-top:4px; cursor:pointer }
-#versions [hidden] { display:none }
-#versions :focus-visible { outline:2px solid currentColor; outline-offset:-2px }
-#pastVersions a:active { opacity:.72 }
-#toast { display:none; position:fixed; inset:max(14px,env(safe-area-inset-top,0px)) auto auto 50%; transform:translateX(-50%); margin:0; padding:10px 16px; border:0; border-radius:999px; background:var(--ink); color:var(--surface); font-size:.94rem; max-width:min(92vw,24rem); text-align:center; box-shadow:0 6px 20px #0003; pointer-events:none; opacity:0; transition:opacity .18s ease }
-#toast:popover-open, #toast.show { display:block; opacity:1 }
+.app-shell { width: min(100%, 56rem); min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; }
+.brand { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex-wrap: wrap; }
+.brand strong { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+.meta-line { font-size: 0.82rem; color: var(--soft); white-space: nowrap; user-select: text; -webkit-user-select: text; }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+button, select, #offline {
+  min-width: 44px; min-height: 44px; font: inherit; border: 0; border-radius: 10px;
+  background: var(--btn); color: inherit; padding: 8px 12px; cursor: pointer; touch-action: manipulation;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;
+}
+button:disabled { opacity: 0.45; cursor: default; }
+button:active:not(:disabled) { filter: brightness(0.92); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.icon-btn { width: 44px; height: 44px; padding: 0; font-weight: 700; }
+.pill-btn { height: 44px; padding: 0 12px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; }
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 16px; align-items: start; min-width: 0; }
+.stage-col { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
+
+.mobile-hud {
+  display: none; width: 100%; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 5px 10px; align-items: center; justify-content: space-between; gap: 8px;
+}
+.mh-item { display: flex; flex-direction: column; min-width: 0; }
+.mh-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--soft); line-height: 1.1; }
+.mh-item output { font-size: 1.04rem; font-weight: 700; line-height: 1.2; }
+.mh-undo { width: 44px; height: 44px; padding: 0; flex-shrink: 0; }
+
+.stage-wrap {
+  position: relative; width: min(100%, 460px); aspect-ratio: 8 / 7; max-height: min(420px, calc(100dvh - 170px));
+  background: var(--board-frame); border-radius: 14px; overflow: hidden; border: 2px solid var(--line);
+  user-select: none; -webkit-user-select: none; touch-action: none;
+}
+#board { display: block; width: 100%; height: 100%; }
+
+.stage-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 14px; background: rgba(20, 24, 26, 0.56); }
+body[data-theme="lcd"] .stage-overlay { background: rgba(154, 168, 128, 0.78); }
+
+.overlay-card {
+  width: min(100%, 280px); max-height: 100%; overflow-y: auto; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 14px; padding: 16px 14px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.overlay-title { margin: 0; font-size: 1.35rem; font-weight: 800; }
+.badge-new { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; }
+.final-score { font-size: 2.2rem; font-weight: 800; line-height: 1.05; }
+.final-stats { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 8px 0; border-block: 1px solid var(--line); }
+.final-stats div { display: flex; flex-direction: column; gap: 2px; }
+.final-stats span { font-size: 0.7rem; color: var(--soft); }
+.final-stats strong { font-size: 0.94rem; font-weight: 700; }
+.overlay-actions { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.primary-btn { width: 100%; min-height: 46px; background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.secondary-btn { width: 100%; min-height: 44px; background: var(--btn); color: var(--ink); font-weight: 600; }
+
+.touch-controls { width: min(100%, 460px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.pad-btn { min-height: 50px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); padding: 0; }
+
+.side-panel { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; }
+
+.level-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.nav-btn { width: 44px; height: 44px; padding: 0; font-size: 1rem; font-weight: 700; }
+.level-mid { display: flex; flex-direction: column; align-items: center; }
+.level-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--soft); }
+.level-mid strong { font-size: 1.1rem; font-weight: 800; }
+.deadlock-hint { margin: 8px 0 0; padding: 6px 8px; border-radius: 8px; background: rgba(196, 69, 54, 0.12); color: var(--danger); font-size: 0.8rem; font-weight: 600; text-align: center; }
+
+.stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.stat-cell { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.stat-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--soft); }
+.stat-num { font-size: 1.5rem; font-weight: 800; line-height: 1.15; }
+.stat-sub { font-size: 1.05rem; font-weight: 700; line-height: 1.25; }
+
+.action-card { display: flex; flex-direction: column; gap: 8px; }
+.action-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.share-btn { width: 100%; min-height: 44px; background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+
+.history-head { font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
+.stage-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.stage-dot {
+  min-width: 44px; min-height: 36px; padding: 4px; border-radius: 8px;
+  font-size: 0.8rem; font-weight: 700; background: var(--bg); color: var(--ink);
+  border: 1px solid var(--line);
+}
+.stage-dot.solved { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.stage-dot.current { outline: 2px solid var(--ink); outline-offset: 1px; }
+.desk-keys { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: 0.76rem; color: var(--soft); }
+
+dialog { color: var(--ink); width: min(92vw, 28rem); max-height: 86dvh; overflow: auto; border: 0; border-radius: 16px; background: var(--surface); padding: 20px; }
+dialog::backdrop { background: rgba(25, 32, 28, 0.45); }
+.dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+h2 { margin: 0; font-size: 1.2rem; }
+h3 { margin: 1rem 0 0.25rem; font-size: 0.95rem; }
+p { margin-top: 0.25rem; }
+.lang-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 0.75rem; }
+.lang-row label { font-weight: 600; flex: 0 0 auto; }
+#language { flex: 1 1 auto; min-width: min(7.4rem, 100%); max-width: 100%; white-space: nowrap; }
+.how-to { margin-top: 0.75rem; padding-top: 0.5rem; border-top: 1px solid var(--line); }
+.how-to ul { margin: 0.35rem 0 0; padding-inline-start: 1.2rem; font-size: 0.9rem; line-height: 1.5; }
+.how-to li { margin-bottom: 0.35rem; }
+#offline { display: block; margin-top: 1rem; text-align: center; overflow-wrap: anywhere; }
+#update[hidden] { display: none; }
+#update { max-width: 100%; padding: 8px 12px; border-radius: 10px; background: var(--btn); overflow-wrap: anywhere; margin-top: 0.75rem; }
+#update:disabled { opacity: 0.6; }
+#updateStatus:not(:empty) { display: block; margin-block: 6px; font-size: 0.92rem; }
+footer { border-top: 1px solid var(--line); margin-top: 1.25rem; padding-top: 0.85rem; font-size: 0.9rem; }
+.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+.footer-links a { min-height: 44px; display: inline-flex; align-items: center; }
+footer a, summary { color: var(--accent); cursor: pointer; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+#versions { margin-block: 1rem; border-block: 1px solid var(--line); overflow-wrap: anywhere; }
+#versions summary { display: list-item; margin: 0; padding-block: 12px; min-height: 46px; font-weight: 600; cursor: pointer; }
+#versions[open] { padding-bottom: 10px; }
+#versions p { margin: 6px 0 12px; font-size: 0.92rem; line-height: 1.5; }
+.current-version { font-weight: 600; }
+#pastVersions { list-style: none; padding: 0; margin: 0; }
+#pastVersions li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+#pastVersions div { flex: 1 0 6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#pastVersions time { display: block; font-weight: 400; font-size: 0.84rem; color: var(--soft); }
+#pastVersions a, #allVersions { display: flex; align-items: center; justify-content: center; font: inherit; color: inherit; background: var(--btn); text-decoration: none; padding: 8px 12px; border-radius: 10px; min-width: 48px; min-height: 44px; text-align: center; touch-action: manipulation; }
+#pastVersions span { display: flex; flex-wrap: wrap; gap: 6px; flex: 2 0 max-content; max-width: 100%; }
+#pastVersions a { flex: 1 0 auto; min-width: 4rem; max-width: 100%; overflow-wrap: break-word; }
+#allVersions { width: 100%; margin-top: 4px; cursor: pointer; }
+
+#toast {
+  display: none; position: fixed; inset: max(14px, env(safe-area-inset-top, 0px)) auto auto 50%;
+  transform: translateX(-50%); margin: 0; padding: 10px 16px; border: 0; border-radius: 999px;
+  background: var(--ink); color: var(--surface); font-size: 0.92rem; max-width: min(92vw, 24rem);
+  text-align: center; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2); pointer-events: none; opacity: 0; transition: opacity 0.18s ease;
+}
+#toast:popover-open, #toast.show { display: block; opacity: 1; }
+
+@media (max-width: 859px) {
+  .app-shell { gap: 8px; }
+  .topbar { min-height: 44px; }
+  .brand strong { font-size: 1.05rem; }
+  .meta-line { font-size: 0.74rem; }
+  .workspace { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .mobile-hud { display: flex; }
+  .stage-wrap { width: min(100%, 360px); max-height: 315px; }
+  .touch-controls { width: 100%; }
+  .telemetry-card, .progress-card, #undoBtn { display: none; }
+  .side-panel { gap: 8px; }
+  .card { padding: 8px 10px; }
+  .action-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .action-row { display: contents; }
+}
+
+@media (max-height: 500px) and (min-width: 600px) {
+  body { padding-block: 4px; }
+  .app-shell { gap: 4px; }
+  .topbar { min-height: 44px; }
+  .workspace { grid-template-columns: minmax(0, 1fr) 290px; gap: 10px; align-items: stretch; }
+  .stage-col { gap: 6px; justify-content: center; }
+  .mobile-hud { display: none; }
+  .telemetry-card { display: block; }
+  .progress-card { display: none; }
+  .stage-wrap { position: static; width: min(100%, 310px); max-height: calc(100dvh - 108px); }
+  .stage-overlay { inset: 0; padding: 8px; border-radius: 12px; }
+  .overlay-card { width: min(100%, 340px); padding: 10px 14px; gap: 6px; }
+  .overlay-title { font-size: 1.15rem; }
+  .final-score { font-size: 1.65rem; }
+  .final-stats { padding: 4px 0; }
+  .pad-btn { min-height: 44px; }
+  .side-panel { gap: 6px; }
+  .card { padding: 7px 10px; }
+  .stat-grid { gap: 6px; }
+  .stat-num { font-size: 1.25rem; }
+  .stat-sub { font-size: 0.92rem; }
+  .action-card { display: flex; flex-direction: column; gap: 6px; }
+  .action-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  #undoBtn { display: inline-flex; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+  }
 }
 </style>
 </head>
-<body>
-  <main>
-    <header>
-      <strong dir="ltr">mini-sokoban</strong>
-      <small id="version" dir="ltr"></small>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+<body data-theme="geo">
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <strong data-text="appTitle">Mini Sokoban</strong>
+        <span class="meta-line" dir="ltr"><small id="version"></small> · by TaiOne</span>
+      </div>
+      <div class="top-actions">
+        <button id="themeToggle" type="button" class="pill-btn" aria-label="Switch visual theme">GEO</button>
+        <button id="muteBtn" type="button" class="icon-btn" aria-label="Toggle sound" aria-pressed="false">
+          <svg id="iconSoundOn" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="iconSoundOff" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button id="help" type="button" class="icon-btn" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
-  </main>
+
+    <main class="workspace">
+      <section class="stage-col" aria-label="Warehouse puzzle">
+        <div class="mobile-hud" aria-live="off">
+          <div class="mh-item">
+            <span class="mh-label" data-text="level">Level</span>
+            <output id="mLevelVal" class="num" dir="ltr">1 / 20</output>
+          </div>
+          <div class="mh-item">
+            <span class="mh-label" data-text="moves">Moves</span>
+            <output id="mMovesVal" class="num" dir="ltr">0</output>
+          </div>
+          <div class="mh-item">
+            <span class="mh-label" data-text="par">Par</span>
+            <output id="mParVal" class="num" dir="ltr">6</output>
+          </div>
+          <button id="mUndoBtn" type="button" class="mh-undo" aria-label="Undo">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 14 4 9 9 4"></polyline>
+              <path d="M20 20v-7a4 4 0 0 0-4-4H4"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="stage-wrap">
+          <canvas id="board" width="400" height="350" role="img" aria-label="Sokoban grid"></canvas>
+
+          <div id="stageOverlay" class="stage-overlay" hidden>
+            <div id="panelClear" class="overlay-card">
+              <span id="parBadge" class="badge-new" data-text="parMet" hidden>Par Met</span>
+              <h2 class="overlay-title" data-text="levelClear">Stage Clear</h2>
+              <output id="finalMovesVal" class="final-score num" dir="ltr">6</output>
+              <div class="final-stats">
+                <div><span data-text="par">Par</span><strong id="finalParVal" class="num" dir="ltr">6</strong></div>
+                <div><span data-text="pushes">Pushes</span><strong id="finalPushesVal" class="num" dir="ltr">2</strong></div>
+                <div><span data-text="solved">Solved</span><strong id="finalSolvedVal" class="num" dir="ltr">1/20</strong></div>
+              </div>
+              <div class="overlay-actions">
+                <button id="nextLevelBtn" type="button" class="primary-btn" data-text="nextLevel">Next Level</button>
+                <button id="overlayShareBtn" type="button" class="secondary-btn" data-text="shareChallenge">Share</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="touch-controls" dir="ltr">
+          <button id="btnLeft" type="button" class="pad-btn" aria-label="Left">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <button id="btnUp" type="button" class="pad-btn" aria-label="Up">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
+          </button>
+          <button id="btnDown" type="button" class="pad-btn" aria-label="Down">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <button id="btnRight" type="button" class="pad-btn" aria-label="Right">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+      </section>
+
+      <aside class="side-panel" aria-label="Level controls and stats">
+        <div class="card level-card">
+          <div class="level-nav">
+            <button id="prevLevelBtn" type="button" class="nav-btn" aria-label="Previous level">◀</button>
+            <div class="level-mid">
+              <span class="level-label" data-text="level">Level</span>
+              <strong id="levelTitle" class="num" dir="ltr">1 / 20</strong>
+            </div>
+            <button id="nextNavBtn" type="button" class="nav-btn" aria-label="Next level">▶</button>
+          </div>
+          <p id="deadlockHint" class="deadlock-hint" data-text="deadlockHint" hidden>Box stuck in corner — press Undo.</p>
+        </div>
+
+        <div class="card telemetry-card">
+          <div class="stat-grid">
+            <div class="stat-cell">
+              <span class="stat-label" data-text="moves">Moves</span>
+              <output id="movesVal" class="stat-num num" dir="ltr">0</output>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label" data-text="par">Par</span>
+              <output id="parVal" class="stat-num num" dir="ltr">6</output>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label" data-text="best">Best</span>
+              <output id="bestVal" class="stat-sub num" dir="ltr">—</output>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label" data-text="solved">Solved</span>
+              <output id="solvedVal" class="stat-sub num" dir="ltr">0 / 20</output>
+            </div>
+          </div>
+        </div>
+
+        <div class="card action-card">
+          <div class="action-row">
+            <button id="undoBtn" type="button" class="secondary-btn" data-text="undo">Undo</button>
+            <button id="restartBtn" type="button" class="secondary-btn" data-text="restart">Restart</button>
+          </div>
+          <button id="share" type="button" class="share-btn" data-text="shareChallenge">Share</button>
+        </div>
+
+        <div class="card progress-card">
+          <div class="history-head"><span data-text="stages">Stages</span></div>
+          <div id="stageGrid" class="stage-grid"></div>
+          <p class="desk-keys" data-text="deskKeys">← ↑ → ↓ / WASD Move · Z Undo · R Restart</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
   <dialog aria-labelledby="guide">
-    <form method="dialog">
+    <form method="dialog" class="dialog-head">
       <h2 id="guide" data-text="help">Help</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
@@ -108,7 +390,14 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere }
       <label for="language" data-text="language">Language</label>
       <select id="language" aria-label="Language"></select>
     </div>
-    <button id="share" type="button" data-text="share">Share</button>
+    <div class="how-to">
+      <h3 data-text="howToTitle">How to play</h3>
+      <ul>
+        <li data-text="rulePush">Push every crate onto a target dot. You can only push one crate at a time and cannot pull.</li>
+        <li data-text="ruleUndo">Press Z or tap Undo anytime with unlimited steps; corner-stuck crates highlight automatically.</li>
+        <li data-text="rulePar">All 20 compact stages are verified solvable — try matching the optimal Par move count.</li>
+      </ul>
+    </div>
     <p data-text="fixedVersion"></p>
     <footer>
       <p data-text="author"></p>
@@ -797,6 +1086,409 @@ const messages = {
   }
 };
 
+const gameMessages = {
+  "en": {
+    "appTitle": "Mini Sokoban",
+    "level": "Level",
+    "moves": "Moves",
+    "par": "Par",
+    "best": "Best",
+    "solved": "Solved",
+    "pushes": "Pushes",
+    "stages": "Stages",
+    "undo": "Undo",
+    "restart": "Restart",
+    "nextLevel": "Next Level",
+    "levelClear": "Stage Clear",
+    "parMet": "Par Met",
+    "shareChallenge": "Share",
+    "deadlockHint": "Box stuck in corner — press Undo.",
+    "deskKeys": "← ↑ → ↓ / WASD Move · Z Undo · R Restart",
+    "howToTitle": "How to play",
+    "rulePush": "Push every crate onto a target dot. You can only push one crate at a time and cannot pull.",
+    "ruleUndo": "Press Z or tap Undo anytime with unlimited steps; corner-stuck crates highlight automatically.",
+    "rulePar": "All 20 compact stages are verified solvable — try matching the optimal Par move count."
+  },
+  "zh-TW": {
+    "appTitle": "倉庫搬運工",
+    "level": "關卡",
+    "moves": "步數",
+    "par": "標準步數",
+    "best": "最佳",
+    "solved": "已過關",
+    "pushes": "推動",
+    "stages": "關卡總覽",
+    "undo": "悔步",
+    "restart": "重來",
+    "nextLevel": "下一關",
+    "levelClear": "過關！",
+    "parMet": "達成標準步數",
+    "shareChallenge": "分享關卡",
+    "deadlockHint": "箱子卡死在牆角，請按悔步。",
+    "deskKeys": "← ↑ → ↓ / WASD 移動 · Z 悔步 · R 重來",
+    "howToTitle": "玩法說明",
+    "rulePush": "將所有箱子推到圓點目標上；一次只能推一個箱子，不能拉回。",
+    "ruleUndo": "隨時按 Z 或點悔步無限復原；卡死在非目標牆角的箱子會自動警示。",
+    "rulePar": "全 20 道精煉關卡皆經演算法驗證可解，試著挑戰最精簡的標準步數。"
+  },
+  "zh-CN": {
+    "appTitle": "仓库搬运工",
+    "level": "关卡",
+    "moves": "步数",
+    "par": "标准步数",
+    "best": "最佳",
+    "solved": "已过关",
+    "pushes": "推动",
+    "stages": "关卡总览",
+    "undo": "悔步",
+    "restart": "重来",
+    "nextLevel": "下一关",
+    "levelClear": "过关！",
+    "parMet": "达成标准步数",
+    "shareChallenge": "分享关卡",
+    "deadlockHint": "箱子卡死在墙角，请按悔步。",
+    "deskKeys": "← ↑ → ↓ / WASD 移动 · Z 悔步 · R 重来",
+    "howToTitle": "玩法说明",
+    "rulePush": "将所有箱子推到目标圆点上；一次只能推一个箱子，不能拉回。",
+    "ruleUndo": "随时按 Z 或点悔步无限复原；卡死在墙角的箱子会自动提示。",
+    "rulePar": "全部 20 道精炼关卡均经算法验证可解，试着挑战最优标准步数。"
+  },
+  "ja": {
+    "appTitle": "ミニ倉庫番",
+    "level": "ステージ",
+    "moves": "手数",
+    "par": "基準",
+    "best": "ベスト",
+    "solved": "クリア",
+    "pushes": "押し",
+    "stages": "全ステージ",
+    "undo": "戻す",
+    "restart": "リスタート",
+    "nextLevel": "次のステージ",
+    "levelClear": "クリア！",
+    "parMet": "基準達成",
+    "shareChallenge": "共有",
+    "deadlockHint": "角に詰まりました。戻すを押してください。",
+    "deskKeys": "← ↑ → ↓ / WASD 移動 · Z 戻す · R リスタート",
+    "howToTitle": "遊び方",
+    "rulePush": "すべての箱を目標点へ押して運びます。1回に1箱のみ、引けません。",
+    "ruleUndo": "Zキーで無制限にやり直し可能。角詰まりの箱は自動で警告表示されます。",
+    "rulePar": "全20ステージは解法検証済み。基準手数クリアを目指しましょう。"
+  },
+  "ko": {
+    "appTitle": "미니 소코반",
+    "level": "스테이지",
+    "moves": "이동",
+    "par": "기준",
+    "best": "최고",
+    "solved": "클리어",
+    "pushes": "밀기",
+    "stages": "전체 스테이지",
+    "undo": "되돌리기",
+    "restart": "다시 시작",
+    "nextLevel": "다음 스테이지",
+    "levelClear": "클리어!",
+    "parMet": "기준 달성",
+    "shareChallenge": "공유",
+    "deadlockHint": "상자가 모서리에 막혔습니다. 되돌리기를 누르세요.",
+    "deskKeys": "← ↑ → ↓ / WASD 이동 · Z 되돌리기 · R 다시 시작",
+    "howToTitle": "플레이 방법",
+    "rulePush": "모든 상자를 목표 지점으로 밀어 넣으세요. 한 번에 하나씩만 밀 수 있습니다.",
+    "ruleUndo": "Z 키로 무제한 되돌리기가 가능하며 모서리에 막힌 상자를 자동 표시합니다.",
+    "rulePar": "20개 스테이지 모두 해답 검증 완료! 최소 기준 이동에 도전하세요."
+  },
+  "es": {
+    "appTitle": "Mini Sokoban",
+    "level": "Nivel",
+    "moves": "Movs.",
+    "par": "Par",
+    "best": "Mejor",
+    "solved": "Resueltos",
+    "pushes": "Empujes",
+    "stages": "Niveles",
+    "undo": "Deshacer",
+    "restart": "Reiniciar",
+    "nextLevel": "Siguiente",
+    "levelClear": "¡Superado!",
+    "parMet": "Par logrado",
+    "shareChallenge": "Compartir",
+    "deadlockHint": "Caja atascada en esquina — pulsa Deshacer.",
+    "deskKeys": "← ↑ → ↓ / WASD Mover · Z Deshacer · R Reiniciar",
+    "howToTitle": "Cómo jugar",
+    "rulePush": "Empuja cada caja hasta un punto objetivo. Solo una caja a la vez.",
+    "ruleUndo": "Deshacer ilimitado con Z; las cajas bloqueadas en esquinas se resaltan.",
+    "rulePar": "Los 20 niveles están verificados con solución óptima."
+  },
+  "pt": {
+    "appTitle": "Mini Sokoban",
+    "level": "Fase",
+    "moves": "Jogadas",
+    "par": "Par",
+    "best": "Melhor",
+    "solved": "Concluídas",
+    "pushes": "Empurrões",
+    "stages": "Fases",
+    "undo": "Desfazer",
+    "restart": "Reiniciar",
+    "nextLevel": "Próxima",
+    "levelClear": "Concluída!",
+    "parMet": "Par atingido",
+    "shareChallenge": "Compartilhar",
+    "deadlockHint": "Caixa presa no canto — use Desfazer.",
+    "deskKeys": "← ↑ → ↓ / WASD Mover · Z Desfazer · R Reiniciar",
+    "howToTitle": "Como jogar",
+    "rulePush": "Empurre cada caixa até um ponto alvo. Só é possível empurrar uma por vez.",
+    "ruleUndo": "Desfazer ilimitado com Z; caixas presas nos cantos acendem em alerta.",
+    "rulePar": "Todas as 20 fases têm solução verificada."
+  },
+  "fr": {
+    "appTitle": "Mini Sokoban",
+    "level": "Niveau",
+    "moves": "Coups",
+    "par": "Par",
+    "best": "Record",
+    "solved": "Résolus",
+    "pushes": "Poussées",
+    "stages": "Niveaux",
+    "undo": "Annuler",
+    "restart": "Recommencer",
+    "nextLevel": "Suivant",
+    "levelClear": "Réussi !",
+    "parMet": "Par atteint",
+    "shareChallenge": "Partager",
+    "deadlockHint": "Caisse coincée dans un coin — Annuler.",
+    "deskKeys": "← ↑ → ↓ / WASD Bouger · Z Annuler · R Recommencer",
+    "howToTitle": "Règles du jeu",
+    "rulePush": "Poussez chaque caisse sur un point cible, une seule à la fois.",
+    "ruleUndo": "Annulation illimitée avec Z ; les caisses bloquées sont signalées.",
+    "rulePar": "Les 20 niveaux compacts sont tous vérifiés résolubles."
+  },
+  "de": {
+    "appTitle": "Mini Sokoban",
+    "level": "Stufe",
+    "moves": "Züge",
+    "par": "Par",
+    "best": "Bestwert",
+    "solved": "Gelöst",
+    "pushes": "Schübe",
+    "stages": "Stufen",
+    "undo": "Zurück",
+    "restart": "Neustart",
+    "nextLevel": "Nächste",
+    "levelClear": "Geschafft!",
+    "parMet": "Par erreicht",
+    "shareChallenge": "Teilen",
+    "deadlockHint": "Kiste in Ecke blockiert — Zurück drücken.",
+    "deskKeys": "← ↑ → ↓ / WASD Gehen · Z Zurück · R Neustart",
+    "howToTitle": "Spielanleitung",
+    "rulePush": "Schiebe alle Kisten auf Zielpunkte; jeweils nur eine Kiste, kein Ziehen.",
+    "ruleUndo": "Unbegrenztes Zurück mit Z; festgefahrene Kisten werden markiert.",
+    "rulePar": "Alle 20 kompakten Rätsel sind lösbar geprüft."
+  },
+  "it": {
+    "appTitle": "Mini Sokoban",
+    "level": "Livello",
+    "moves": "Mosse",
+    "par": "Par",
+    "best": "Record",
+    "solved": "Risolti",
+    "pushes": "Spinte",
+    "stages": "Livelli",
+    "undo": "Annulla",
+    "restart": "Ricomincia",
+    "nextLevel": "Prossimo",
+    "levelClear": "Superato!",
+    "parMet": "Par raggiunto",
+    "shareChallenge": "Condividi",
+    "deadlockHint": "Cassa bloccata nell’angolo — premi Annulla.",
+    "deskKeys": "← ↑ → ↓ / WASD Muovi · Z Annulla · R Ricomincia",
+    "howToTitle": "Come giocare",
+    "rulePush": "Spingi ogni cassa su un punto bersaglio, una alla volta.",
+    "ruleUndo": "Annulla illimitato con Z; le casse bloccate agli angoli si evidenziano.",
+    "rulePar": "Tutti i 20 livelli sono verificati risolvibili."
+  },
+  "ru": {
+    "appTitle": "Mini Sokoban",
+    "level": "Уровень",
+    "moves": "Ходы",
+    "par": "Норма",
+    "best": "Рекорд",
+    "solved": "Решено",
+    "pushes": "Толчки",
+    "stages": "Уровни",
+    "undo": "Назад",
+    "restart": "Заново",
+    "nextLevel": "Далее",
+    "levelClear": "Пройдено!",
+    "parMet": "Норма взята",
+    "shareChallenge": "Поделиться",
+    "deadlockHint": "Ящик застрял в углу — нажмите Назад.",
+    "deskKeys": "← ↑ → ↓ / WASD Ход · Z Назад · R Заново",
+    "howToTitle": "Как играть",
+    "rulePush": "Толкайте ящики на целевые точки — по одному за раз, тянуть нельзя.",
+    "ruleUndo": "Неограниченная отмена по Z; застрявшие в углах ящики подсвечиваются.",
+    "rulePar": "Все 20 уровней проверены решателем на проходимость."
+  },
+  "tr": {
+    "appTitle": "Mini Sokoban",
+    "level": "Bölüm",
+    "moves": "Hamle",
+    "par": "Hedef",
+    "best": "En İyi",
+    "solved": "Çözülen",
+    "pushes": "İtme",
+    "stages": "Bölümler",
+    "undo": "Geri Al",
+    "restart": "Yeniden",
+    "nextLevel": "Sonraki",
+    "levelClear": "Geçildi!",
+    "parMet": "Hedef Tuttu",
+    "shareChallenge": "Paylaş",
+    "deadlockHint": "Kutu köşeye sıkıştı — Geri Al’a bas.",
+    "deskKeys": "← ↑ → ↓ / WASD Hareket · Z Geri Al · R Yeniden",
+    "howToTitle": "Nasıl oynanır",
+    "rulePush": "Tüm kutuları hedef noktalara it; tek seferde sadece bir kutu itilebilir.",
+    "ruleUndo": "Z ile sınırsız geri al; köşeye sıkışan kutular otomatik vurgulanır.",
+    "rulePar": "20 bölümün tamamı çözülebilir olarak doğrulanmıştır."
+  },
+  "ar": {
+    "appTitle": "Mini Sokoban",
+    "level": "مرحلة",
+    "moves": "الحركات",
+    "par": "المثالي",
+    "best": "الأفضل",
+    "solved": "تم الحل",
+    "pushes": "دفع",
+    "stages": "المراحل",
+    "undo": "تراجع",
+    "restart": "إعادة",
+    "nextLevel": "التالي",
+    "levelClear": "تم اجتياز المرحلة!",
+    "parMet": "تحقق المثالي",
+    "shareChallenge": "مشاركة",
+    "deadlockHint": "الصندوق عالق في الزاوية — اضغط تراجع.",
+    "deskKeys": "الأسهم للتحريك · Z تراجع · R إعادة",
+    "howToTitle": "طريقة اللعب",
+    "rulePush": "ادفع كل صندوق إلى نقطة الهدف، صندوقًا واحدًا في كل مرة.",
+    "ruleUndo": "تراجع غير محدود بزر Z؛ الصناديق العالقة في الزوايا تُميَّز تلقائيًا.",
+    "rulePar": "جميع المراحل العشرين تم التحقق من قابليتها للحل."
+  },
+  "hi": {
+    "appTitle": "Mini Sokoban",
+    "level": "स्तर",
+    "moves": "चालें",
+    "par": "लक्ष्य",
+    "best": "सर्वश्रेष्ठ",
+    "solved": "हल",
+    "pushes": "धक्का",
+    "stages": "सभी स्तर",
+    "undo": "पूर्ववत",
+    "restart": "फिर शुरू",
+    "nextLevel": "अगला स्तर",
+    "levelClear": "स्तर पूरा!",
+    "parMet": "लक्ष्य पूरा",
+    "shareChallenge": "साझा करें",
+    "deadlockHint": "बक्सा कोने में फंस गया — पूर्ववत दबाएं।",
+    "deskKeys": "← ↑ → ↓ / WASD चलें · Z पूर्ववत · R फिर शुरू",
+    "howToTitle": "कैसे खेलें",
+    "rulePush": "हर बक्से को लक्ष्य बिंदु पर धकेलें; एक बार में केवल एक बक्सा।",
+    "ruleUndo": "Z दबाकर असीमित पूर्ववत करें; कोने में फंसे बक्से स्वतः चमकते हैं।",
+    "rulePar": "सभी 20 स्तर हल योग्य सत्यापित हैं।"
+  },
+  "bn": {
+    "appTitle": "Mini Sokoban",
+    "level": "ধাপ",
+    "moves": "চাল",
+    "par": "লক্ষ্য",
+    "best": "সেরা",
+    "solved": "সমাধান",
+    "pushes": "ধাক্কা",
+    "stages": "সব ধাপ",
+    "undo": "পূর্বাবস্থা",
+    "restart": "আবার শুরু",
+    "nextLevel": "পরবর্তী ধাপ",
+    "levelClear": "ধাপ সম্পন্ন!",
+    "parMet": "লক্ষ্য অর্জিত",
+    "shareChallenge": "শেয়ার",
+    "deadlockHint": "বাক্স কোণে আটকে গেছে — পূর্বাবস্থা চাপুন।",
+    "deskKeys": "← ↑ → ↓ / WASD চলুন · Z পূর্বাবস্থা · R আবার শুরু",
+    "howToTitle": "খেলার নিয়ম",
+    "rulePush": "প্রতিটি বাক্স লক্ষ্য বিন্দুতে ঠেলে দিন; একবারে একটি বাক্স।",
+    "ruleUndo": "Z চেপে সীমাহীন পূর্বাবস্থা নিন; কোণে আটকে থাকা বাক্স চিহ্নিত হয়।",
+    "rulePar": "সব ২০টি ধাপই সমাধানযোগ্য হিসেবে পরীক্ষিত।"
+  },
+  "id": {
+    "appTitle": "Mini Sokoban",
+    "level": "Level",
+    "moves": "Langkah",
+    "par": "Par",
+    "best": "Terbaik",
+    "solved": "Selesai",
+    "pushes": "Dorong",
+    "stages": "Daftar Level",
+    "undo": "Urungkan",
+    "restart": "Ulang",
+    "nextLevel": "Level Berikutnya",
+    "levelClear": "Level Selesai!",
+    "parMet": "Par Tercapai",
+    "shareChallenge": "Bagikan",
+    "deadlockHint": "Kotak terjebak di sudut — tekan Urungkan.",
+    "deskKeys": "← ↑ → ↓ / WASD Gerak · Z Urungkan · R Ulang",
+    "howToTitle": "Cara bermain",
+    "rulePush": "Dorong semua kotak ke titik target, satu kotak sekali jalan.",
+    "ruleUndo": "Urungkan tanpa batas dengan Z; kotak terjebak otomatis ditandai.",
+    "rulePar": "Semua 20 level telah diverifikasi memiliki solusi optimal."
+  },
+  "vi": {
+    "appTitle": "Mini Sokoban",
+    "level": "Màn",
+    "moves": "Bước",
+    "par": "Chuẩn",
+    "best": "Tốt nhất",
+    "solved": "Đã giải",
+    "pushes": "Đẩy",
+    "stages": "Các màn",
+    "undo": "Hoàn tác",
+    "restart": "Chơi lại",
+    "nextLevel": "Màn tiếp",
+    "levelClear": "Qua màn!",
+    "parMet": "Đạt chuẩn",
+    "shareChallenge": "Chia sẻ",
+    "deadlockHint": "Thùng bị kẹt góc — nhấn Hoàn tác.",
+    "deskKeys": "← ↑ → ↓ / WASD Đi · Z Hoàn tác · R Chơi lại",
+    "howToTitle": "Cách chơi",
+    "rulePush": "Đẩy mọi thùng vào chấm mục tiêu; mỗi lần chỉ đẩy một thùng.",
+    "ruleUndo": "Hoàn tác không giới hạn với phím Z; thùng kẹt góc tự động báo đỏ.",
+    "rulePar": "Cả 20 màn đều đã được kiểm chứng có lời giải tối ưu."
+  },
+  "th": {
+    "appTitle": "Mini Sokoban",
+    "level": "ด่าน",
+    "moves": "ก้าว",
+    "par": "มาตรฐาน",
+    "best": "ดีที่สุด",
+    "solved": "ผ่านแล้ว",
+    "pushes": "ดัน",
+    "stages": "ด่านทั้งหมด",
+    "undo": "ย้อนกลับ",
+    "restart": "เริ่มใหม่",
+    "nextLevel": "ด่านถัดไป",
+    "levelClear": "ผ่านด่าน!",
+    "parMet": "ถึงเกณฑ์มาตรฐาน",
+    "shareChallenge": "แชร์",
+    "deadlockHint": "กล่องติดมุมแล้ว กดย้อนกลับได้เลย",
+    "deskKeys": "← ↑ → ↓ / WASD เดิน · Z ย้อนกลับ · R เริ่มใหม่",
+    "howToTitle": "วิธีเล่น",
+    "rulePush": "ดันกล่องทุกใบไปที่จุดเป้าหมาย ดันได้ทีละหนึ่งใบและดึงกลับไม่ได้",
+    "ruleUndo": "กด Z เพื่อย้อนกลับได้ไม่จำกัด กล่องที่ติดมุมจะแจ้งเตือนอัตโนมัติ",
+    "rulePar": "ทั้ง 20 ด่านผ่านการตรวจสอบว่ามีคำตอบที่เล่นผ่านได้แน่นอน"
+  }
+};
+
+for (const [lang, extra] of Object.entries(gameMessages)) {
+  if (messages[lang]) Object.assign(messages[lang], extra);
+}
+
 function matchLanguage(tag) {
   if (!tag) return;
   const [base, ...parts] = tag.toLowerCase().replaceAll('_', '-').split('-');
@@ -818,90 +1510,632 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
 <script>
 'use strict';
 
-const el = id => document.getElementById(id);
-const storageKey = 'mini-sokoban.language';
-const language = el('language');
-const dialog = document.querySelector('dialog');
-const toast = el('toast');
-let toastTimer = 0;
-function showToast(message, durationMs = 1800) {
-  if (!toast) return;
-  clearTimeout(toastTimer);
-  toast.textContent = String(message ?? '');
-  if (typeof toast.showPopover === 'function') {
-    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
-    try { toast.showPopover(); } catch {}
-  }
-  toast.classList.add('show');
-  toastTimer = setTimeout(() => {
-    toast.classList.remove('show');
-    if (typeof toast.hidePopover === 'function') {
-      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
-    }
-  }, durationMs);
-}
-let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
-try { choice ||= matchLanguage(localStorage.getItem(storageKey)); } catch {}
-el('version').textContent = RELEASE;
-language.add(new Option('', 'auto'));
-for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name,code));
+(function (root) {
+  // 20 original compact Sokoban puzzles (# wall, @ player, $ box, . goal, * box on goal, + player on goal, space floor)
+  const LEVELS = [
+    { par: 6, map: ['#####', '#.@ #', '# $ #', '#   #', '#####'] },
+    { par: 6, map: ['#######', '# . . #', '# $#$ #', '#  @  #', '# # # #', '#     #', '#######'] },
+    { par: 8, map: ['######', '#.  .#', '# $$ #', '#  @ #', '######'] },
+    { par: 12, map: ['########', '# . .  #', '#  $$  #', '# #@$  #', '#   .  #', '#      #', '########'] },
+    { par: 13, map: ['#######', '#  .  #', '# #$$ #', '# .@  #', '#  $# #', '#  .  #', '#######'] },
+    { par: 14, map: ['#######', '# . . #', '#  $  #', '# $@$ #', '#  .  #', '#     #', '#######'] },
+    { par: 15, map: ['######', '#..  #', '# $$ #', '# #  #', '# @  #', '######'] },
+    { par: 15, map: ['#######', '#...  #', '# $$$ #', '#  @  #', '#     #', '#######'] },
+    { par: 15, map: ['########', '# .  . #', '# $  $ #', '#  #@  #', '# $  $ #', '# .  . #', '########'] },
+    { par: 16, map: ['#######', '#..   #', '# $$# #', '# @ # #', '#     #', '#######'] },
+    { par: 17, map: ['########', '# ..   #', '#  $$  #', '# #@ # #', '#  $ . #', '#      #', '########'] },
+    { par: 18, map: ['#######', '# . . #', '# $$  #', '#  @# #', '#  $  #', '#   . #', '#######'] },
+    { par: 19, map: ['########', '#.  .  #', '# $$ # #', '# #@ # #', '#  $ . #', '#      #', '########'] },
+    { par: 19, map: ['########', '# .  . #', '#  $$  #', '# #@#  #', '#  $$  #', '# .  . #', '########'] },
+    { par: 21, map: ['######', '# .  #', '# #$ #', '# @$ #', '#  . #', '######'] },
+    { par: 23, map: ['#######', '#.   .#', '# $#$ #', '#  @  #', '#######'] },
+    { par: 25, map: ['########', '#..    #', '# #$#$ #', '#  @   #', '#  $ . #', '########'] },
+    { par: 25, map: ['########', '#   .  #', '# #$#$ #', '# . @  #', '#  #$  #', '#   .  #', '########'] },
+    { par: 28, map: ['########', '#.  #  #', '# $ $  #', '#  #@# #', '#  $ . #', '#  .   #', '########'] },
+    { par: 31, map: ['#######', '#  .  #', '# #$# #', '# $@$ #', '#  .  #', '#  .  #', '#######'] }
+  ];
 
-function translate() {
-  const code = choice || detectLanguage(navigator.languages, navigator.language);
-  const t = messages[code];
-  document.documentElement.lang = code;
-  document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
-  language.options[0].textContent = t.auto;
-  language.value = choice || 'auto';
-  for (const id of ['language','help','close']) el(id).setAttribute('aria-label',t[id]);
-  for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
-  const moreApps = el('moreApps');
-  if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsAria);
-  const fb = el('feedback');
-  if (fb) {
-    const ver = typeof RELEASE === 'string' ? RELEASE : '';
-    const params = new URLSearchParams({ app: 'mini-sokoban', v: ver, lang: code });
-    fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
-  }
-}
-language.onchange = () => {
-  choice = matchLanguage(language.value);
-  try {
-    if (choice) localStorage.setItem(storageKey, choice);
-    else localStorage.removeItem(storageKey);
-  } catch {}
-  if (location.protocol !== 'file:') {
-    const url = new URL(location.href);
-    url.searchParams.delete('lang');
-    history.replaceState(null,'',url);
-  }
-  translate();
-};
-window.addEventListener('languagechange',()=>{ if (!choice) translate(); });
-el('help').onclick = () => dialog.showModal();
-const shareBtn = el('share');
-if (shareBtn) {
-  // For result/interactive apps, move #share to the main page and include a readable summary (R053/R102).
-  shareBtn.onclick = async () => {
-    const code = choice || detectLanguage(navigator.languages, navigator.language);
-    const t = messages[code];
-    const url = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : '';
-    const title = document.title;
-    const summary = url ? `${title} — ${url}` : title;
-    if (typeof navigator.share === 'function') {
-      try {
-        await navigator.share(url ? { title, text: title, url } : { title, text: title });
-        return;
-      } catch (err) {
-        if (err && err.name === 'AbortError') return;
+  const DIRS = {
+    up: { dx: 0, dy: -1 },
+    down: { dx: 0, dy: 1 },
+    left: { dx: -1, dy: 0 },
+    right: { dx: 1, dy: 0 }
+  };
+
+  function parseLevel(index) {
+    const idx = ((index % LEVELS.length) + LEVELS.length) % LEVELS.length;
+    const def = LEVELS[idx];
+    const rows = def.map.length;
+    const cols = Math.max(...def.map.map(r => r.length));
+    const walls = new Uint8Array(rows * cols);
+    const goals = new Uint8Array(rows * cols);
+    const boxes = [];
+    let player = { x: 1, y: 1 };
+
+    for (let y = 0; y < rows; y++) {
+      const line = def.map[y];
+      for (let x = 0; x < cols; x++) {
+        const ch = line[x] || ' ';
+        const k = y * cols + x;
+        if (ch === '#') walls[k] = 1;
+        else if (ch === '.') goals[k] = 1;
+        else if (ch === '@') player = { x, y };
+        else if (ch === '+') { player = { x, y }; goals[k] = 1; }
+        else if (ch === '$') boxes.push({ x, y });
+        else if (ch === '*') { boxes.push({ x, y }); goals[k] = 1; }
       }
     }
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+
+    return {
+      levelIndex: idx,
+      totalLevels: LEVELS.length,
+      par: def.par,
+      rows,
+      cols,
+      walls,
+      goals,
+      player,
+      boxes,
+      moves: 0,
+      pushes: 0,
+      history: [],
+      status: 'playing' // 'playing' | 'cleared'
+    };
+  }
+
+  function isWall(state, x, y) {
+    if (x < 0 || x >= state.cols || y < 0 || y >= state.rows) return true;
+    return state.walls[y * state.cols + x] === 1;
+  }
+
+  function isGoal(state, x, y) {
+    if (x < 0 || x >= state.cols || y < 0 || y >= state.rows) return false;
+    return state.goals[y * state.cols + x] === 1;
+  }
+
+  function boxAt(state, x, y) {
+    return state.boxes.findIndex(b => b.x === x && b.y === y);
+  }
+
+  function isCornerDeadlock(state, box) {
+    if (isGoal(state, box.x, box.y)) return false;
+    const up = isWall(state, box.x, box.y - 1);
+    const down = isWall(state, box.x, box.y + 1);
+    const left = isWall(state, box.x - 1, box.y);
+    const right = isWall(state, box.x + 1, box.y);
+    return (up || down) && (left || right);
+  }
+
+  function isCleared(state) {
+    return state.boxes.length > 0 && state.boxes.every(b => isGoal(state, b.x, b.y));
+  }
+
+  function move(state, dirName) {
+    if (state.status !== 'playing') return { moved: false };
+    const d = DIRS[dirName];
+    if (!d) return { moved: false };
+
+    const nx = state.player.x + d.dx;
+    const ny = state.player.y + d.dy;
+    if (isWall(state, nx, ny)) return { moved: false };
+
+    const bIdx = boxAt(state, nx, ny);
+    let pushed = false;
+    let landedOnGoal = false;
+
+    if (bIdx >= 0) {
+      const bx = nx + d.dx;
+      const by = ny + d.dy;
+      if (isWall(state, bx, by) || boxAt(state, bx, by) >= 0) return { moved: false };
+      state.history.push({
+        player: { ...state.player },
+        boxes: state.boxes.map(b => ({ ...b })),
+        moves: state.moves,
+        pushes: state.pushes
+      });
+      state.boxes[bIdx] = { x: bx, y: by };
+      state.pushes += 1;
+      pushed = true;
+      landedOnGoal = isGoal(state, bx, by);
+    } else {
+      state.history.push({
+        player: { ...state.player },
+        boxes: state.boxes.map(b => ({ ...b })),
+        moves: state.moves,
+        pushes: state.pushes
+      });
+    }
+
+    state.player = { x: nx, y: ny };
+    state.moves += 1;
+
+    const cleared = isCleared(state);
+    if (cleared) state.status = 'cleared';
+
+    const deadlock = !cleared && state.boxes.some(b => isCornerDeadlock(state, b));
+    return { moved: true, pushed, landedOnGoal, cleared, deadlock };
+  }
+
+  function undo(state) {
+    if (!state.history.length) return false;
+    const snap = state.history.pop();
+    state.player = snap.player;
+    state.boxes = snap.boxes;
+    state.moves = snap.moves;
+    state.pushes = snap.pushes;
+    state.status = 'playing';
+    return true;
+  }
+
+  function restartUndoable(state) {
+    if (state.moves === 0 && state.status === 'playing') return false;
+    const fresh = parseLevel(state.levelIndex);
+    state.history.push({
+      player: { ...state.player },
+      boxes: state.boxes.map(b => ({ ...b })),
+      moves: state.moves,
+      pushes: state.pushes
+    });
+    state.player = fresh.player;
+    state.boxes = fresh.boxes;
+    state.moves = 0;
+    state.pushes = 0;
+    state.status = 'playing';
+    return true;
+  }
+
+  // BFS solver used in automated verification to guarantee every level is solvable
+  function solveBfs(levelIndex, maxStates = 40000) {
+    const start = parseLevel(levelIndex);
+    const encode = (p, boxes) => {
+      const sorted = boxes.map(b => b.y * start.cols + b.x).sort((a, b) => a - b);
+      return `${p.x},${p.y}|${sorted.join(',')}`;
+    };
+    const visited = new Set([encode(start.player, start.boxes)]);
+    const queue = [{ p: start.player, boxes: start.boxes, steps: 0 }];
+    let head = 0;
+
+    while (head < queue.length && visited.size < maxStates) {
+      const cur = queue[head++];
+      if (cur.boxes.every(b => isGoal(start, b.x, b.y))) return cur.steps;
+      for (const d of Object.values(DIRS)) {
+        const nx = cur.p.x + d.dx;
+        const ny = cur.p.y + d.dy;
+        if (isWall(start, nx, ny)) continue;
+        const bIdx = cur.boxes.findIndex(b => b.x === nx && b.y === ny);
+        let nextBoxes = cur.boxes;
+        if (bIdx >= 0) {
+          const bx = nx + d.dx;
+          const by = ny + d.dy;
+          if (isWall(start, bx, by) || cur.boxes.some(b => b.x === bx && b.y === by)) continue;
+          if (isCornerDeadlock(start, { x: bx, y: by })) continue;
+          nextBoxes = cur.boxes.map((b, i) => i === bIdx ? { x: bx, y: by } : b);
+        }
+        const key = encode({ x: nx, y: ny }, nextBoxes);
+        if (!visited.has(key)) {
+          visited.add(key);
+          queue.push({ p: { x: nx, y: ny }, boxes: nextBoxes, steps: cur.steps + 1 });
+        }
+      }
+    }
+    return -1;
+  }
+
+  const api = {
+    LEVELS,
+    parseLevel,
+    isWall,
+    isGoal,
+    isCornerDeadlock,
+    isCleared,
+    move,
+    undo,
+    restartUndoable,
+    solveBfs
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.MiniSokobanEngine = api;
+})(typeof globalThis !== 'undefined' ? globalThis : window);
+</script>
+<script>
+'use strict';
+
+(function (root) {
+  let ctx = null;
+  let muted = false;
+
+  function ensureContext() {
+    if (muted) return null;
+    const AudioCtx = root.AudioContext || root.webkitAudioContext;
+    if (!AudioCtx) return null;
+    if (!ctx) { try { ctx = new AudioCtx(); } catch { return null; } }
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    return ctx;
+  }
+
+  function tone(freq, duration, type = 'triangle', gainPeak = 0.045, slideTo = null) {
+    const c = ensureContext();
+    if (!c) return;
+    const now = c.currentTime;
+    const osc = c.createOscillator();
+    const gain = c.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(40, slideTo), now + duration);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(gainPeak, now + 0.006);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(gain);
+    gain.connect(c.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.01);
+  }
+
+  const audio = {
+    isMuted: () => muted,
+    setMuted(val) {
+      muted = Boolean(val);
+      if (muted && ctx && ctx.state === 'running') { try { ctx.suspend().catch(() => {}); } catch {} }
+    },
+    release() {
+      if (!ctx) return;
+      const target = ctx;
+      ctx = null;
       try {
-        await navigator.clipboard.writeText(summary);
-        showToast(t.shareCopied);
-        return;
+        if (typeof target.close === 'function') target.close().catch(() => {});
+        else if (typeof target.suspend === 'function') target.suspend().catch(() => {});
       } catch {}
+    },
+    step() { tone(200, 0.028, 'triangle', 0.025); },
+    push() { tone(160, 0.055, 'square', 0.035, 130); },
+    goal() { tone(520, 0.08, 'triangle', 0.05, 660); },
+    undo() { tone(320, 0.05, 'triangle', 0.035, 220); },
+    clear() {
+      tone(440, 0.08, 'triangle', 0.05);
+      setTimeout(() => tone(554, 0.08, 'triangle', 0.05), 70);
+      setTimeout(() => tone(659, 0.14, 'triangle', 0.055), 140);
+    }
+  };
+
+  if (typeof root.addEventListener === 'function') {
+    root.addEventListener('pagehide', () => audio.release());
+  }
+
+  root.MiniSokobanAudio = audio;
+})(typeof globalThis !== 'undefined' ? globalThis : window);
+</script>
+<script>
+'use strict';
+
+(() => {
+  const Engine = globalThis.MiniSokobanEngine;
+  const AudioFx = globalThis.MiniSokobanAudio;
+  const el = id => document.getElementById(id);
+
+  const STORAGE = {
+    lang: 'mini-sokoban.language',
+    theme: 'mini-sokoban.theme',
+    muted: 'mini-sokoban.muted',
+    progress: 'mini-sokoban.progress',
+    lastLevel: 'mini-sokoban.lastLevel'
+  };
+
+  const language = el('language');
+  const dialog = document.querySelector('dialog');
+  const toast = el('toast');
+  let toastTimer = 0;
+
+  function showToast(message, durationMs = 1800) {
+    if (!toast) return;
+    clearTimeout(toastTimer);
+    toast.textContent = String(message ?? '');
+    if (typeof toast.showPopover === 'function') {
+      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+      try { toast.showPopover(); } catch {}
+    }
+    toast.classList.add('show');
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('show');
+      if (typeof toast.hidePopover === 'function') {
+        try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+      }
+    }, durationMs);
+  }
+
+  let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+  try { choice ||= matchLanguage(localStorage.getItem(STORAGE.lang)); } catch {}
+  el('version').textContent = RELEASE;
+  language.add(new Option('', 'auto'));
+  for (const [code, text] of Object.entries(messages)) {
+    language.add(new Option(text.name, code));
+  }
+
+  function currentT() {
+    const code = choice || detectLanguage(navigator.languages, navigator.language);
+    return { code, t: messages[code] || messages.en };
+  }
+  function readStore(key, fallback = '') {
+    try { const v = localStorage.getItem(key); return v === null ? fallback : v; } catch { return fallback; }
+  }
+  function writeStore(key, val) { try { localStorage.setItem(key, String(val)); } catch {} }
+
+  let theme = readStore(STORAGE.theme, 'geo') === 'lcd' ? 'lcd' : 'geo';
+  let muted = readStore(STORAGE.muted, '0') === '1';
+  AudioFx.setMuted(muted);
+
+  function loadProgress() {
+    try {
+      const obj = JSON.parse(readStore(STORAGE.progress, '{}'));
+      return obj && typeof obj === 'object' ? obj : {};
+    } catch { return {}; }
+  }
+  function saveStageBest(levelIdx, moves) {
+    const prog = loadProgress();
+    const prev = prog[levelIdx];
+    if (!prev || moves < prev) {
+      prog[levelIdx] = moves;
+      try { localStorage.setItem(STORAGE.progress, JSON.stringify(prog)); } catch {}
+    }
+  }
+
+  const urlParams = new URLSearchParams(location.search);
+  const paramLevel = parseInt(urlParams.get('level') || '', 10);
+  const savedLevel = parseInt(readStore(STORAGE.lastLevel, '0'), 10) || 0;
+  const startIdx = Number.isInteger(paramLevel) && paramLevel >= 1 && paramLevel <= Engine.LEVELS.length
+    ? paramLevel - 1
+    : Math.max(0, Math.min(Engine.LEVELS.length - 1, savedLevel));
+
+  let state = Engine.parseLevel(startIdx);
+  let hasDeadlock = false;
+
+  globalThis.webAppCanReload = () => state.moves === 0 || state.status === 'cleared';
+
+  function applyTheme() {
+    document.body.dataset.theme = theme;
+    el('themeToggle').textContent = theme === 'lcd' ? 'LCD' : 'GEO';
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'lcd' ? '#d9dfc9' : '#f5f3ec');
+  }
+  function applyMuteUI() {
+    el('muteBtn').setAttribute('aria-pressed', String(muted));
+    el('iconSoundOn').hidden = muted;
+    el('iconSoundOff').hidden = !muted;
+  }
+
+  function renderStageGrid() {
+    const prog = loadProgress();
+    const gridEl = el('stageGrid');
+    gridEl.textContent = '';
+    for (let i = 0; i < Engine.LEVELS.length; i++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'stage-dot num' + (prog[i] ? ' solved' : '') + (i === state.levelIndex ? ' current' : '');
+      btn.textContent = String(i + 1);
+      btn.onclick = () => loadLevel(i);
+      gridEl.append(btn);
+    }
+  }
+
+  const canvas = el('board');
+  const ctx = canvas.getContext('2d');
+
+  function getPalette() {
+    if (theme === 'lcd') {
+      return { bg: '#b4c096', wall: '#1e271b', floor: '#b4c096', goal: '#43503d', box: '#1e271b', boxGoal: '#1e271b', boxInner: '#b4c096', stuck: '#1e271b', player: '#1e271b' };
+    }
+    return { bg: '#1c2023', wall: '#3c4440', floor: '#1c2023', goal: '#49a078', box: '#d99b26', boxGoal: '#49a078', boxInner: '#1c2023', stuck: '#d9534f', player: '#f5f3ec' };
+  }
+
+  function renderBoard() {
+    const w = canvas.width;
+    const h = canvas.height;
+    const pal = getPalette();
+    ctx.fillStyle = pal.bg;
+    ctx.fillRect(0, 0, w, h);
+
+    const sz = Math.floor(Math.min((w - 20) / state.cols, (h - 20) / state.rows));
+    const ox = Math.floor((w - sz * state.cols) / 2);
+    const oy = Math.floor((h - sz * state.rows) / 2);
+
+    // Walls & goals
+    for (let y = 0; y < state.rows; y++) {
+      for (let x = 0; x < state.cols; x++) {
+        const px = ox + x * sz;
+        const py = oy + y * sz;
+        if (Engine.isWall(state, x, y)) {
+          ctx.fillStyle = pal.wall;
+          ctx.fillRect(px + 1, py + 1, sz - 2, sz - 2);
+        } else if (Engine.isGoal(state, x, y)) {
+          ctx.fillStyle = pal.goal;
+          ctx.beginPath();
+          ctx.arc(px + sz / 2, py + sz / 2, sz * 0.16, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    // Boxes
+    for (const b of state.boxes) {
+      const px = ox + b.x * sz;
+      const py = oy + b.y * sz;
+      const onGoal = Engine.isGoal(state, b.x, b.y);
+      const stuck = !onGoal && Engine.isCornerDeadlock(state, b);
+      ctx.fillStyle = onGoal ? pal.boxGoal : (stuck ? pal.stuck : pal.box);
+      ctx.fillRect(px + 4, py + 4, sz - 8, sz - 8);
+      ctx.strokeStyle = pal.boxInner;
+      ctx.lineWidth = 2;
+      if (onGoal) {
+        ctx.strokeRect(px + 9, py + 9, sz - 18, sz - 18);
+      } else if (stuck) {
+        ctx.save();
+        ctx.setLineDash([4, 3]);
+        ctx.strokeRect(px + 7, py + 7, sz - 14, sz - 14);
+        ctx.restore();
+        ctx.fillStyle = pal.boxInner;
+        ctx.fillRect(px + sz / 2 - 2, py + 11, 4, Math.max(6, sz - 28));
+        ctx.fillRect(px + sz / 2 - 2, py + sz - 14, 4, 4);
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(px + 8, py + 8); ctx.lineTo(px + sz - 8, py + sz - 8);
+        ctx.moveTo(px + sz - 8, py + 8); ctx.lineTo(px + 8, py + sz - 8);
+        ctx.stroke();
+      }
+    }
+
+    // Player
+    const pcx = ox + (state.player.x + 0.5) * sz;
+    const pcy = oy + (state.player.y + 0.5) * sz;
+    const playerOnGoal = Engine.isGoal(state, state.player.x, state.player.y);
+    ctx.fillStyle = pal.player;
+    ctx.beginPath();
+    ctx.arc(pcx, pcy, sz * 0.30, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = playerOnGoal ? pal.goal : pal.boxInner;
+    ctx.beginPath();
+    ctx.arc(pcx, pcy, sz * (playerOnGoal ? 0.14 : 0.10), 0, Math.PI * 2);
+    ctx.fill();
+    if (playerOnGoal && theme === 'lcd') {
+      ctx.strokeStyle = pal.boxInner;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(pcx, pcy, sz * 0.16, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  }
+
+  function syncUI() {
+    const prog = loadProgress();
+    const solvedCount = Object.keys(prog).length;
+    const levelLabel = `${state.levelIndex + 1} / ${state.totalLevels}`;
+    const best = prog[state.levelIndex];
+
+    el('levelTitle').textContent = levelLabel;
+    el('movesVal').textContent = String(state.moves);
+    el('parVal').textContent = String(state.par);
+    el('bestVal').textContent = best ? String(best) : '—';
+    el('solvedVal').textContent = `${solvedCount} / ${state.totalLevels}`;
+
+    el('mLevelVal').textContent = levelLabel;
+    el('mMovesVal').textContent = String(state.moves);
+    el('mParVal').textContent = String(state.par);
+
+    const noUndo = state.history.length === 0;
+    el('undoBtn').disabled = noUndo;
+    el('mUndoBtn').disabled = noUndo;
+    el('deadlockHint').hidden = !hasDeadlock || state.status === 'cleared';
+
+    el('stageOverlay').hidden = state.status !== 'cleared';
+    if (state.status === 'cleared') {
+      el('parBadge').hidden = state.moves > state.par;
+      el('finalMovesVal').textContent = String(state.moves);
+      el('finalParVal').textContent = String(state.par);
+      el('finalPushesVal').textContent = String(state.pushes);
+      el('finalSolvedVal').textContent = `${solvedCount}/${state.totalLevels}`;
+    }
+
+    renderStageGrid();
+    renderBoard();
+  }
+
+  function translate() {
+    const { code, t } = currentT();
+    document.documentElement.lang = code;
+    document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+    document.title = t.appTitle || 'Mini Sokoban';
+    language.options[0].textContent = t.auto;
+    language.value = choice || 'auto';
+    for (const id of ['language', 'help', 'close']) {
+      if (el(id) && t[id]) el(id).setAttribute('aria-label', t[id]);
+    }
+    for (const node of document.querySelectorAll('[data-text]')) {
+      const key = node.dataset.text;
+      if (t[key] !== undefined) node.textContent = t[key];
+    }
+    const moreApps = el('moreApps');
+    if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsAria);
+    const fb = el('feedback');
+    if (fb) {
+      const ver = typeof RELEASE === 'string' ? RELEASE : '';
+      const params = new URLSearchParams({ app: 'mini-sokoban', v: ver, lang: code });
+      fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+    }
+    syncUI();
+  }
+
+  language.onchange = () => {
+    choice = matchLanguage(language.value);
+    try {
+      if (choice) localStorage.setItem(STORAGE.lang, choice);
+      else localStorage.removeItem(STORAGE.lang);
+    } catch {}
+    if (location.protocol !== 'file:') {
+      const url = new URL(location.href);
+      url.searchParams.delete('lang');
+      history.replaceState(null, '', url);
+    }
+    translate();
+  };
+  window.addEventListener('languagechange', () => { if (!choice) translate(); });
+
+  function loadLevel(idx) {
+    state = Engine.parseLevel(idx);
+    hasDeadlock = false;
+    writeStore(STORAGE.lastLevel, state.levelIndex);
+    syncUI();
+  }
+
+  function handleMove(dir) {
+    const res = Engine.move(state, dir);
+    if (!res.moved) return;
+    hasDeadlock = Boolean(res.deadlock);
+    if (res.cleared) {
+      saveStageBest(state.levelIndex, state.moves);
+      AudioFx.clear();
+    } else if (res.landedOnGoal) {
+      AudioFx.goal();
+    } else if (res.pushed) {
+      AudioFx.push();
+    } else {
+      AudioFx.step();
+    }
+    syncUI();
+  }
+
+  function handleUndo() {
+    if (!Engine.undo(state)) return;
+    hasDeadlock = state.boxes.some(b => Engine.isCornerDeadlock(state, b));
+    AudioFx.undo();
+    syncUI();
+  }
+
+  function handleRestart() {
+    if (!Engine.restartUndoable(state)) return;
+    hasDeadlock = false;
+    AudioFx.undo();
+    syncUI();
+    const { t } = currentT();
+    showToast(`${t.restart} · ${t.undo} (Z)`);
+  }
+
+  async function handleShare() {
+    const { t } = currentT();
+    const prog = loadProgress();
+    const solvedCount = Object.keys(prog).length;
+    let url = '';
+    if (/^https?:$/.test(location.protocol)) {
+      const u = new URL(location.origin + location.pathname);
+      u.searchParams.set('level', String(state.levelIndex + 1));
+      url = u.toString();
+    }
+    const title = t.appTitle || 'Mini Sokoban';
+    const text = `${title} — ${t.level} ${state.levelIndex + 1} (${t.solved}: ${solvedCount}/${state.totalLevels})`;
+    const summary = url ? `${text}\n${url}` : text;
+    if (typeof navigator.share === 'function') {
+      try { await navigator.share(url ? { title, text, url } : { title, text }); return; } catch (err) { if (err?.name === 'AbortError') return; }
+    }
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try { await navigator.clipboard.writeText(summary); showToast(t.shareCopied); return; } catch {}
     }
     try {
       const area = document.createElement('textarea');
@@ -914,20 +2148,55 @@ if (shareBtn) {
       const ok = document.execCommand('copy');
       area.remove();
       showToast(ok ? t.shareCopied : t.shareFailed);
-    } catch {
-      showToast(t.shareFailed);
-    }
-  };
-}
-translate();
+    } catch { showToast(t.shareFailed); }
+  }
 
-// Replace this demo with the actual tool.
-let count = 0;
-globalThis.webAppCanReload = () => count === 0;
-const show = n => { count = n; el('value').textContent = String(n); };
-el('add').onclick = () => show(count + 1);
-el('subtract').onclick = () => show(count - 1);
-el('reset').onclick = () => show(0);
+  el('help').onclick = () => dialog.showModal();
+  el('themeToggle').onclick = () => { theme = theme === 'geo' ? 'lcd' : 'geo'; writeStore(STORAGE.theme, theme); applyTheme(); renderBoard(); };
+  el('muteBtn').onclick = () => { muted = !muted; AudioFx.setMuted(muted); writeStore(STORAGE.muted, muted ? '1' : '0'); applyMuteUI(); };
+  el('prevLevelBtn').onclick = () => loadLevel(state.levelIndex - 1);
+  el('nextNavBtn').onclick = () => loadLevel(state.levelIndex + 1);
+  el('nextLevelBtn').onclick = () => loadLevel(state.levelIndex + 1);
+  el('undoBtn').onclick = () => handleUndo();
+  el('mUndoBtn').onclick = () => handleUndo();
+  el('restartBtn').onclick = () => handleRestart();
+  el('share').onclick = () => handleShare();
+  el('overlayShareBtn').onclick = () => handleShare();
+
+  el('btnLeft').onclick = () => handleMove('left');
+  el('btnRight').onclick = () => handleMove('right');
+  el('btnUp').onclick = () => handleMove('up');
+  el('btnDown').onclick = () => handleMove('down');
+
+  let pStartX = null, pStartY = null;
+  canvas.addEventListener('pointerdown', e => { pStartX = e.clientX; pStartY = e.clientY; });
+  canvas.addEventListener('pointerup', e => {
+    if (pStartX === null || pStartY === null) return;
+    const dx = e.clientX - pStartX;
+    const dy = e.clientY - pStartY;
+    pStartX = null; pStartY = null;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) return;
+    if (Math.abs(dx) > Math.abs(dy)) handleMove(dx > 0 ? 'right' : 'left');
+    else handleMove(dy > 0 ? 'down' : 'up');
+  });
+
+  window.addEventListener('keydown', e => {
+    if (dialog.open) return;
+    if (e.target && ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { e.preventDefault(); handleMove('left'); }
+    else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { e.preventDefault(); handleMove('right'); }
+    else if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') { e.preventDefault(); handleMove('up'); }
+    else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') { e.preventDefault(); handleMove('down'); }
+    else if ((e.key === 'z' || e.key === 'Z' || e.key === 'Backspace') && !e.ctrlKey && !e.metaKey) { e.preventDefault(); handleUndo(); }
+    else if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey) { e.preventDefault(); handleRestart(); }
+    else if (e.key === 'Enter' && state.status === 'cleared') { e.preventDefault(); loadLevel(state.levelIndex + 1); }
+    else if (e.key === 'm' || e.key === 'M') { el('muteBtn').click(); }
+  });
+
+  applyTheme();
+  applyMuteUI();
+  translate();
+})();
 </script>
 </body>
 </html>

@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="mini-sokoban — a simple offline counter for phones, tablets and desktops.">
+  <meta name="description" content="Mini Sokoban — 20 handcrafted compact box-pushing puzzles with optimal par moves, unlimited undo, and deadlock alerts.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="mini-sokoban">
-  <meta property="og:description" content="mini-sokoban — a simple offline counter for phones, tablets and desktops.">
-  <title>mini-sokoban</title>
+  <meta property="og:title" content="Mini Sokoban">
+  <meta property="og:description" content="Minimalist geometric & retro LCD box-pushing puzzles with unlimited undo, corner deadlock indicator, and optimal par tracking.">
+  <title>Mini Sokoban</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-192.png">
@@ -17,28 +17,152 @@
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./engine.js"></script>
+  <script defer src="./audio.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
   <script defer src="./versions.js"></script>
   <!-- /web:head -->
 </head>
-<body>
-  <main>
-    <header>
-      <strong dir="ltr">mini-sokoban</strong>
-      <small id="version" dir="ltr"></small>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+<body data-theme="geo">
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <strong data-text="appTitle">Mini Sokoban</strong>
+        <span class="meta-line" dir="ltr"><small id="version"></small> · by TaiOne</span>
+      </div>
+      <div class="top-actions">
+        <button id="themeToggle" type="button" class="pill-btn" aria-label="Switch visual theme">GEO</button>
+        <button id="muteBtn" type="button" class="icon-btn" aria-label="Toggle sound" aria-pressed="false">
+          <svg id="iconSoundOn" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="iconSoundOff" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button id="help" type="button" class="icon-btn" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
-  </main>
+
+    <main class="workspace">
+      <section class="stage-col" aria-label="Warehouse puzzle">
+        <div class="mobile-hud" aria-live="off">
+          <div class="mh-item">
+            <span class="mh-label" data-text="level">Level</span>
+            <output id="mLevelVal" class="num" dir="ltr">1 / 20</output>
+          </div>
+          <div class="mh-item">
+            <span class="mh-label" data-text="moves">Moves</span>
+            <output id="mMovesVal" class="num" dir="ltr">0</output>
+          </div>
+          <div class="mh-item">
+            <span class="mh-label" data-text="par">Par</span>
+            <output id="mParVal" class="num" dir="ltr">6</output>
+          </div>
+          <button id="mUndoBtn" type="button" class="mh-undo" aria-label="Undo">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 14 4 9 9 4"></polyline>
+              <path d="M20 20v-7a4 4 0 0 0-4-4H4"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="stage-wrap">
+          <canvas id="board" width="400" height="350" role="img" aria-label="Sokoban grid"></canvas>
+
+          <div id="stageOverlay" class="stage-overlay" hidden>
+            <div id="panelClear" class="overlay-card">
+              <span id="parBadge" class="badge-new" data-text="parMet" hidden>Par Met</span>
+              <h2 class="overlay-title" data-text="levelClear">Stage Clear</h2>
+              <output id="finalMovesVal" class="final-score num" dir="ltr">6</output>
+              <div class="final-stats">
+                <div><span data-text="par">Par</span><strong id="finalParVal" class="num" dir="ltr">6</strong></div>
+                <div><span data-text="pushes">Pushes</span><strong id="finalPushesVal" class="num" dir="ltr">2</strong></div>
+                <div><span data-text="solved">Solved</span><strong id="finalSolvedVal" class="num" dir="ltr">1/20</strong></div>
+              </div>
+              <div class="overlay-actions">
+                <button id="nextLevelBtn" type="button" class="primary-btn" data-text="nextLevel">Next Level</button>
+                <button id="overlayShareBtn" type="button" class="secondary-btn" data-text="shareChallenge">Share</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="touch-controls" dir="ltr">
+          <button id="btnLeft" type="button" class="pad-btn" aria-label="Left">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <button id="btnUp" type="button" class="pad-btn" aria-label="Up">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
+          </button>
+          <button id="btnDown" type="button" class="pad-btn" aria-label="Down">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <button id="btnRight" type="button" class="pad-btn" aria-label="Right">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+      </section>
+
+      <aside class="side-panel" aria-label="Level controls and stats">
+        <div class="card level-card">
+          <div class="level-nav">
+            <button id="prevLevelBtn" type="button" class="nav-btn" aria-label="Previous level">◀</button>
+            <div class="level-mid">
+              <span class="level-label" data-text="level">Level</span>
+              <strong id="levelTitle" class="num" dir="ltr">1 / 20</strong>
+            </div>
+            <button id="nextNavBtn" type="button" class="nav-btn" aria-label="Next level">▶</button>
+          </div>
+          <p id="deadlockHint" class="deadlock-hint" data-text="deadlockHint" hidden>Box stuck in corner — press Undo.</p>
+        </div>
+
+        <div class="card telemetry-card">
+          <div class="stat-grid">
+            <div class="stat-cell">
+              <span class="stat-label" data-text="moves">Moves</span>
+              <output id="movesVal" class="stat-num num" dir="ltr">0</output>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label" data-text="par">Par</span>
+              <output id="parVal" class="stat-num num" dir="ltr">6</output>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label" data-text="best">Best</span>
+              <output id="bestVal" class="stat-sub num" dir="ltr">—</output>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label" data-text="solved">Solved</span>
+              <output id="solvedVal" class="stat-sub num" dir="ltr">0 / 20</output>
+            </div>
+          </div>
+        </div>
+
+        <div class="card action-card">
+          <div class="action-row">
+            <button id="undoBtn" type="button" class="secondary-btn" data-text="undo">Undo</button>
+            <button id="restartBtn" type="button" class="secondary-btn" data-text="restart">Restart</button>
+          </div>
+          <button id="share" type="button" class="share-btn" data-text="shareChallenge">Share</button>
+        </div>
+
+        <div class="card progress-card">
+          <div class="history-head"><span data-text="stages">Stages</span></div>
+          <div id="stageGrid" class="stage-grid"></div>
+          <p class="desk-keys" data-text="deskKeys">← ↑ → ↓ / WASD Move · Z Undo · R Restart</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
   <dialog aria-labelledby="guide">
-    <form method="dialog">
+    <form method="dialog" class="dialog-head">
       <h2 id="guide" data-text="help">Help</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
@@ -46,7 +170,14 @@
       <label for="language" data-text="language">Language</label>
       <select id="language" aria-label="Language"></select>
     </div>
-    <button id="share" type="button" data-text="share">Share</button>
+    <div class="how-to">
+      <h3 data-text="howToTitle">How to play</h3>
+      <ul>
+        <li data-text="rulePush">Push every crate onto a target dot. You can only push one crate at a time and cannot pull.</li>
+        <li data-text="ruleUndo">Press Z or tap Undo anytime with unlimited steps; corner-stuck crates highlight automatically.</li>
+        <li data-text="rulePar">All 20 compact stages are verified solvable — try matching the optimal Par move count.</li>
+      </ul>
+    </div>
     <!-- web:install -->
     <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
     <p data-text="browserUpdates"></p>

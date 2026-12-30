@@ -1,6 +1,6 @@
 {
-  "name": "mini-sokoban",
-  "short_name": "mini-sokoban",
+  "name": "Mini Sokoban",
+  "short_name": "Mini Sokoban",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
