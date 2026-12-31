@@ -11,3 +11,4 @@
   - `node ../webapp-kit/tools/stability-smoke.mjs .`：8/8 PASS
   - 四視窗截圖（`1280×800` GEO/LCD、`390×844`、`844×390`）：全數零溢位
   - 獨立評審團 2.1：Round 1 `89/100 HOLD`（修復 R099 可悔步重來 + 踩目標點可視化 + LCD 死角箱視覺區隔）→ Round 2 **`93/100 PASS`**
+- 測試覆蓋：[tools/test-profile.json](../tools/test-profile.json)
