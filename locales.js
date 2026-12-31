@@ -35,7 +35,8 @@ const messages = {
     "checking": "Checking…",
     "latest": "Already up to date.",
     "updated": "Update saved. It will apply next time you open the app.",
-    "updateFailed": "Update failed. Try again when online."
+    "updateFailed": "Update failed. Try again when online.",
+    "shareApp": "Share this app"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -71,7 +72,8 @@ const messages = {
     "checking": "檢查中…",
     "latest": "已是最新版。",
     "updated": "新版已下載，下次開啟時生效。",
-    "updateFailed": "更新失敗，請確認連線後再試。"
+    "updateFailed": "更新失敗，請確認連線後再試。",
+    "shareApp": "分享這個 App"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -107,7 +109,8 @@ const messages = {
     "checking": "检查中…",
     "latest": "已是最新版。",
     "updated": "新版已下载，下次打开时生效。",
-    "updateFailed": "更新失败，请检查网络后重试。"
+    "updateFailed": "更新失败，请检查网络后重试。",
+    "shareApp": "分享这个 App"
   },
   "ja": {
     "name": "日本語",
@@ -143,7 +146,8 @@ const messages = {
     "checking": "確認中…",
     "latest": "最新のバージョンです。",
     "updated": "次回起動時に新しいバージョンが適用されます。",
-    "updateFailed": "更新できませんでした。接続を確認して再試行してください。"
+    "updateFailed": "更新できませんでした。接続を確認して再試行してください。",
+    "shareApp": "このアプリを共有"
   },
   "ko": {
     "name": "한국어",
@@ -179,7 +183,8 @@ const messages = {
     "checking": "확인 중…",
     "latest": "최신 버전입니다.",
     "updated": "새 버전은 다음에 열 때 적용됩니다.",
-    "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요."
+    "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요.",
+    "shareApp": "이 앱 공유하기"
   },
   "es": {
     "name": "Español",
@@ -215,7 +220,8 @@ const messages = {
     "checking": "Buscando…",
     "latest": "Ya tienes la última versión.",
     "updated": "La actualización se aplicará la próxima vez que abras la aplicación.",
-    "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo."
+    "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo.",
+    "shareApp": "Compartir esta app"
   },
   "pt": {
     "name": "Português",
@@ -251,7 +257,8 @@ const messages = {
     "checking": "Verificando…",
     "latest": "Você já tem a versão mais recente.",
     "updated": "A nova versão será aplicada na próxima vez que abrir o app.",
-    "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente."
+    "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente.",
+    "shareApp": "Compartilhar este app"
   },
   "fr": {
     "name": "Français",
@@ -287,7 +294,8 @@ const messages = {
     "checking": "Vérification…",
     "latest": "La version est à jour.",
     "updated": "La mise à jour s’appliquera à la prochaine ouverture.",
-    "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez."
+    "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez.",
+    "shareApp": "Partager cette app"
   },
   "de": {
     "name": "Deutsch",
@@ -323,7 +331,8 @@ const messages = {
     "checking": "Suche läuft…",
     "latest": "Die Version ist aktuell.",
     "updated": "Das Update wird beim nächsten Öffnen wirksam.",
-    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut."
+    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.",
+    "shareApp": "Diese App teilen"
   },
   "it": {
     "name": "Italiano",
@@ -359,7 +368,8 @@ const messages = {
     "checking": "Verifica in corso…",
     "latest": "Hai già la versione più recente.",
     "updated": "L’aggiornamento sarà applicato alla prossima apertura.",
-    "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova."
+    "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova.",
+    "shareApp": "Condividi questa app"
   },
   "ru": {
     "name": "Русский",
@@ -395,7 +405,8 @@ const messages = {
     "checking": "Проверка…",
     "latest": "У вас последняя версия.",
     "updated": "Новая версия будет доступна при следующем запуске.",
-    "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку."
+    "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку.",
+    "shareApp": "Поделиться приложением"
   },
   "tr": {
     "name": "Türkçe",
@@ -431,7 +442,8 @@ const messages = {
     "checking": "Kontrol ediliyor…",
     "latest": "Sürüm güncel.",
     "updated": "Güncelleme bir sonraki açılışta uygulanacak.",
-    "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin."
+    "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin.",
+    "shareApp": "Bu uygulamayı paylaş"
   },
   "ar": {
     "name": "العربية",
@@ -467,7 +479,8 @@ const messages = {
     "checking": "جارٍ التحقّق…",
     "latest": "لديك أحدث إصدار.",
     "updated": "سيُطبَّق التحديث عند فتح التطبيق في المرة القادمة.",
-    "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا."
+    "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا.",
+    "shareApp": "شارك هذا التطبيق"
   },
   "hi": {
     "name": "हिन्दी",
@@ -503,7 +516,8 @@ const messages = {
     "checking": "जाँच जारी है…",
     "latest": "आपके पास नवीनतम संस्करण है।",
     "updated": "अगली बार ऐप खोलने पर नया संस्करण लागू होगा।",
-    "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।"
+    "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।",
+    "shareApp": "यह ऐप शेयर करें"
   },
   "bn": {
     "name": "বাংলা",
@@ -539,7 +553,8 @@ const messages = {
     "checking": "যাচাই চলছে…",
     "latest": "আপনার কাছে সর্বশেষ সংস্করণ আছে।",
     "updated": "পরের বার অ্যাপ খুললে নতুন সংস্করণ চালু হবে।",
-    "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।"
+    "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।",
+    "shareApp": "এই অ্যাপটি শেয়ার করুন"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -575,7 +590,8 @@ const messages = {
     "checking": "Memeriksa…",
     "latest": "Versi sudah terbaru.",
     "updated": "Pembaruan akan diterapkan saat aplikasi dibuka kembali.",
-    "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi."
+    "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi.",
+    "shareApp": "Bagikan aplikasi ini"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -611,7 +627,8 @@ const messages = {
     "checking": "Đang kiểm tra…",
     "latest": "Bạn đang dùng phiên bản mới nhất.",
     "updated": "Bản cập nhật sẽ có hiệu lực khi mở ứng dụng lần tới.",
-    "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại."
+    "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại.",
+    "shareApp": "Chia sẻ ứng dụng này"
   },
   "th": {
     "name": "ไทย",
@@ -647,7 +664,8 @@ const messages = {
     "checking": "กำลังตรวจสอบ…",
     "latest": "คุณใช้เวอร์ชันล่าสุดแล้ว",
     "updated": "เวอร์ชันใหม่จะมีผลเมื่อเปิดแอปครั้งถัดไป",
-    "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง"
+    "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
+    "shareApp": "แชร์แอปนี้"
   }
 };
 
@@ -672,7 +690,8 @@ const gameMessages = {
     "howToTitle": "How to play",
     "rulePush": "Push every crate onto a target dot. You can only push one crate at a time and cannot pull.",
     "ruleUndo": "Press Z or tap Undo anytime with unlimited steps; corner-stuck crates highlight automatically.",
-    "rulePar": "All 20 compact stages are verified solvable — try matching the optimal Par move count."
+    "rulePar": "All 20 compact stages are verified solvable — try matching the optimal Par move count.",
+    "shareApp": "Share this app"
   },
   "zh-TW": {
     "appTitle": "倉庫搬運工",
@@ -694,7 +713,8 @@ const gameMessages = {
     "howToTitle": "玩法說明",
     "rulePush": "將所有箱子推到圓點目標上；一次只能推一個箱子，不能拉回。",
     "ruleUndo": "隨時按 Z 或點悔步無限復原；卡死在非目標牆角的箱子會自動警示。",
-    "rulePar": "全 20 道精煉關卡皆經演算法驗證可解，試著挑戰最精簡的標準步數。"
+    "rulePar": "全 20 道精煉關卡皆經演算法驗證可解，試著挑戰最精簡的標準步數。",
+    "shareApp": "分享這個 App"
   },
   "zh-CN": {
     "appTitle": "仓库搬运工",
@@ -716,7 +736,8 @@ const gameMessages = {
     "howToTitle": "玩法说明",
     "rulePush": "将所有箱子推到目标圆点上；一次只能推一个箱子，不能拉回。",
     "ruleUndo": "随时按 Z 或点悔步无限复原；卡死在墙角的箱子会自动提示。",
-    "rulePar": "全部 20 道精炼关卡均经算法验证可解，试着挑战最优标准步数。"
+    "rulePar": "全部 20 道精炼关卡均经算法验证可解，试着挑战最优标准步数。",
+    "shareApp": "分享这个 App"
   },
   "ja": {
     "appTitle": "ミニ倉庫番",
@@ -738,7 +759,8 @@ const gameMessages = {
     "howToTitle": "遊び方",
     "rulePush": "すべての箱を目標点へ押して運びます。1回に1箱のみ、引けません。",
     "ruleUndo": "Zキーで無制限にやり直し可能。角詰まりの箱は自動で警告表示されます。",
-    "rulePar": "全20ステージは解法検証済み。基準手数クリアを目指しましょう。"
+    "rulePar": "全20ステージは解法検証済み。基準手数クリアを目指しましょう。",
+    "shareApp": "このアプリを共有"
   },
   "ko": {
     "appTitle": "미니 소코반",
@@ -760,7 +782,8 @@ const gameMessages = {
     "howToTitle": "플레이 방법",
     "rulePush": "모든 상자를 목표 지점으로 밀어 넣으세요. 한 번에 하나씩만 밀 수 있습니다.",
     "ruleUndo": "Z 키로 무제한 되돌리기가 가능하며 모서리에 막힌 상자를 자동 표시합니다.",
-    "rulePar": "20개 스테이지 모두 해답 검증 완료! 최소 기준 이동에 도전하세요."
+    "rulePar": "20개 스테이지 모두 해답 검증 완료! 최소 기준 이동에 도전하세요.",
+    "shareApp": "이 앱 공유하기"
   },
   "es": {
     "appTitle": "Mini Sokoban",
@@ -782,7 +805,8 @@ const gameMessages = {
     "howToTitle": "Cómo jugar",
     "rulePush": "Empuja cada caja hasta un punto objetivo. Solo una caja a la vez.",
     "ruleUndo": "Deshacer ilimitado con Z; las cajas bloqueadas en esquinas se resaltan.",
-    "rulePar": "Los 20 niveles están verificados con solución óptima."
+    "rulePar": "Los 20 niveles están verificados con solución óptima.",
+    "shareApp": "Compartir esta app"
   },
   "pt": {
     "appTitle": "Mini Sokoban",
@@ -804,7 +828,8 @@ const gameMessages = {
     "howToTitle": "Como jogar",
     "rulePush": "Empurre cada caixa até um ponto alvo. Só é possível empurrar uma por vez.",
     "ruleUndo": "Desfazer ilimitado com Z; caixas presas nos cantos acendem em alerta.",
-    "rulePar": "Todas as 20 fases têm solução verificada."
+    "rulePar": "Todas as 20 fases têm solução verificada.",
+    "shareApp": "Compartilhar este app"
   },
   "fr": {
     "appTitle": "Mini Sokoban",
@@ -826,7 +851,8 @@ const gameMessages = {
     "howToTitle": "Règles du jeu",
     "rulePush": "Poussez chaque caisse sur un point cible, une seule à la fois.",
     "ruleUndo": "Annulation illimitée avec Z ; les caisses bloquées sont signalées.",
-    "rulePar": "Les 20 niveaux compacts sont tous vérifiés résolubles."
+    "rulePar": "Les 20 niveaux compacts sont tous vérifiés résolubles.",
+    "shareApp": "Partager cette app"
   },
   "de": {
     "appTitle": "Mini Sokoban",
@@ -848,7 +874,8 @@ const gameMessages = {
     "howToTitle": "Spielanleitung",
     "rulePush": "Schiebe alle Kisten auf Zielpunkte; jeweils nur eine Kiste, kein Ziehen.",
     "ruleUndo": "Unbegrenztes Zurück mit Z; festgefahrene Kisten werden markiert.",
-    "rulePar": "Alle 20 kompakten Rätsel sind lösbar geprüft."
+    "rulePar": "Alle 20 kompakten Rätsel sind lösbar geprüft.",
+    "shareApp": "Diese App teilen"
   },
   "it": {
     "appTitle": "Mini Sokoban",
@@ -870,7 +897,8 @@ const gameMessages = {
     "howToTitle": "Come giocare",
     "rulePush": "Spingi ogni cassa su un punto bersaglio, una alla volta.",
     "ruleUndo": "Annulla illimitato con Z; le casse bloccate agli angoli si evidenziano.",
-    "rulePar": "Tutti i 20 livelli sono verificati risolvibili."
+    "rulePar": "Tutti i 20 livelli sono verificati risolvibili.",
+    "shareApp": "Condividi questa app"
   },
   "ru": {
     "appTitle": "Mini Sokoban",
@@ -892,7 +920,8 @@ const gameMessages = {
     "howToTitle": "Как играть",
     "rulePush": "Толкайте ящики на целевые точки — по одному за раз, тянуть нельзя.",
     "ruleUndo": "Неограниченная отмена по Z; застрявшие в углах ящики подсвечиваются.",
-    "rulePar": "Все 20 уровней проверены решателем на проходимость."
+    "rulePar": "Все 20 уровней проверены решателем на проходимость.",
+    "shareApp": "Поделиться приложением"
   },
   "tr": {
     "appTitle": "Mini Sokoban",
@@ -914,7 +943,8 @@ const gameMessages = {
     "howToTitle": "Nasıl oynanır",
     "rulePush": "Tüm kutuları hedef noktalara it; tek seferde sadece bir kutu itilebilir.",
     "ruleUndo": "Z ile sınırsız geri al; köşeye sıkışan kutular otomatik vurgulanır.",
-    "rulePar": "20 bölümün tamamı çözülebilir olarak doğrulanmıştır."
+    "rulePar": "20 bölümün tamamı çözülebilir olarak doğrulanmıştır.",
+    "shareApp": "Bu uygulamayı paylaş"
   },
   "ar": {
     "appTitle": "Mini Sokoban",
@@ -936,7 +966,8 @@ const gameMessages = {
     "howToTitle": "طريقة اللعب",
     "rulePush": "ادفع كل صندوق إلى نقطة الهدف، صندوقًا واحدًا في كل مرة.",
     "ruleUndo": "تراجع غير محدود بزر Z؛ الصناديق العالقة في الزوايا تُميَّز تلقائيًا.",
-    "rulePar": "جميع المراحل العشرين تم التحقق من قابليتها للحل."
+    "rulePar": "جميع المراحل العشرين تم التحقق من قابليتها للحل.",
+    "shareApp": "شارك هذا التطبيق"
   },
   "hi": {
     "appTitle": "Mini Sokoban",
@@ -958,7 +989,8 @@ const gameMessages = {
     "howToTitle": "कैसे खेलें",
     "rulePush": "हर बक्से को लक्ष्य बिंदु पर धकेलें; एक बार में केवल एक बक्सा।",
     "ruleUndo": "Z दबाकर असीमित पूर्ववत करें; कोने में फंसे बक्से स्वतः चमकते हैं।",
-    "rulePar": "सभी 20 स्तर हल योग्य सत्यापित हैं।"
+    "rulePar": "सभी 20 स्तर हल योग्य सत्यापित हैं।",
+    "shareApp": "यह ऐप शेयर करें"
   },
   "bn": {
     "appTitle": "Mini Sokoban",
@@ -980,7 +1012,8 @@ const gameMessages = {
     "howToTitle": "খেলার নিয়ম",
     "rulePush": "প্রতিটি বাক্স লক্ষ্য বিন্দুতে ঠেলে দিন; একবারে একটি বাক্স।",
     "ruleUndo": "Z চেপে সীমাহীন পূর্বাবস্থা নিন; কোণে আটকে থাকা বাক্স চিহ্নিত হয়।",
-    "rulePar": "সব ২০টি ধাপই সমাধানযোগ্য হিসেবে পরীক্ষিত।"
+    "rulePar": "সব ২০টি ধাপই সমাধানযোগ্য হিসেবে পরীক্ষিত।",
+    "shareApp": "এই অ্যাপটি শেয়ার করুন"
   },
   "id": {
     "appTitle": "Mini Sokoban",
@@ -1002,7 +1035,8 @@ const gameMessages = {
     "howToTitle": "Cara bermain",
     "rulePush": "Dorong semua kotak ke titik target, satu kotak sekali jalan.",
     "ruleUndo": "Urungkan tanpa batas dengan Z; kotak terjebak otomatis ditandai.",
-    "rulePar": "Semua 20 level telah diverifikasi memiliki solusi optimal."
+    "rulePar": "Semua 20 level telah diverifikasi memiliki solusi optimal.",
+    "shareApp": "Bagikan aplikasi ini"
   },
   "vi": {
     "appTitle": "Mini Sokoban",
@@ -1024,7 +1058,8 @@ const gameMessages = {
     "howToTitle": "Cách chơi",
     "rulePush": "Đẩy mọi thùng vào chấm mục tiêu; mỗi lần chỉ đẩy một thùng.",
     "ruleUndo": "Hoàn tác không giới hạn với phím Z; thùng kẹt góc tự động báo đỏ.",
-    "rulePar": "Cả 20 màn đều đã được kiểm chứng có lời giải tối ưu."
+    "rulePar": "Cả 20 màn đều đã được kiểm chứng có lời giải tối ưu.",
+    "shareApp": "Chia sẻ ứng dụng này"
   },
   "th": {
     "appTitle": "Mini Sokoban",
@@ -1046,7 +1081,8 @@ const gameMessages = {
     "howToTitle": "วิธีเล่น",
     "rulePush": "ดันกล่องทุกใบไปที่จุดเป้าหมาย ดันได้ทีละหนึ่งใบและดึงกลับไม่ได้",
     "ruleUndo": "กด Z เพื่อย้อนกลับได้ไม่จำกัด กล่องที่ติดมุมจะแจ้งเตือนอัตโนมัติ",
-    "rulePar": "ทั้ง 20 ด่านผ่านการตรวจสอบว่ามีคำตอบที่เล่นผ่านได้แน่นอน"
+    "rulePar": "ทั้ง 20 ด่านผ่านการตรวจสอบว่ามีคำตอบที่เล่นผ่านได้แน่นอน",
+    "shareApp": "แชร์แอปนี้"
   }
 };
 
